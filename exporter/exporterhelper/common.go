@@ -51,3 +51,15 @@ func WithCapabilities(capabilities consumer.Capabilities) Option {
 func WithAttrs(attrs ...attribute.KeyValue) Option {
 	return internal.WithAttributes(attrs...)
 }
+
+// WithObsMetrics overrides the metrics emitted by exporterhelper. Components
+// that reuse exporterhelper can use this option to report component-oriented
+// instruments for exporterhelper-defined observation events. Exporterhelper
+// controls when each operation is called and takes ownership of obsMetrics
+// when this option is applied.
+func WithObsMetrics(obsMetrics *ObsMetrics) Option {
+	if obsMetrics == nil {
+		return internal.WithObsMetrics(nil)
+	}
+	return internal.WithObsMetrics(obsMetrics)
+}
